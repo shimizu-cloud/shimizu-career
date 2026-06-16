@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>環境を選ぶということ｜キャリア面談</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap');
+
+  :root{
+    --paper: #F7F4EE;
+    --paper-deep: #F0EBE0;
+    --ink: #2B3A4A;
+    --ink-soft: #5C6B78;
+    --ink-faint: #8B968F;
+    --line: rgba(43,58,74,0.14);
+    --accent: #8C5B3E;
+    --accent-soft: #EFE3D7;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Noto Sans JP', sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.9;
+    -webkit-font-smoothing:antialiased;
+  }
+  .serif{font-family:'Shippori Mincho', serif}
+
+  .wrap{max-width:480px;margin:0 auto;padding:0 26px}
+
+  /* texture */
+  .grain{
+    position:fixed;inset:0;pointer-events:none;z-index:0;
+    opacity:0.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ===== Hero (hook) ===== */
+  .hero{
+    padding:72px 0 56px;
+    position:relative;z-index:1;
+  }
+  .hero-eyebrow{
+    font-size:12px;
+    color:var(--ink-faint);
+    letter-spacing:0.1em;
+    margin-bottom:24px;
+    line-height:1.6;
+  }
+  .hook{
+    font-size:28px;
+    font-weight:600;
+    line-height:1.55;
+    letter-spacing:0.01em;
+  }
+  .hook .mark{color:var(--accent)}
+
+  .signature-line{
+    margin:48px 0 0;
+    padding:32px 28px;
+    background:var(--paper-deep);
+    border-radius:2px;
+    position:relative;
+  }
+  .signature-line::before{
+    content:'';
+    position:absolute;
+    top:0;left:28px;right:28px;
+    height:1px;
+    background:var(--line);
+  }
+  .signature-line p{
+    font-size:17px;
+    line-height:1.85;
+    margin-bottom:0;
+    color:var(--ink);
+  }
+  .signature-line .serif{font-weight:500}
+
+  /* ===== Divider ===== */
+  .divider{
+    position:relative;z-index:1;
+    text-align:center;
+    padding:8px 0 44px;
+  }
+  .divider .glyph{
+    font-size:13px;
+    color:var(--ink-faint);
+    letter-spacing:0.3em;
+  }
+
+  /* ===== Counselor section ===== */
+  .counselor{
+    position:relative;z-index:1;
+    padding:0 0 52px;
+  }
+  .counselor-head{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:26px;
+  }
+  .avatar{
+    width:52px;height:52px;border-radius:50%;
+    background:var(--ink);
+    color:var(--paper);
+    display:flex;align-items:center;justify-content:center;
+    font-size:18px;font-weight:600;
+    font-family:'Shippori Mincho', serif;
+    flex-shrink:0;
+  }
+  .counselor-name{font-size:15px;font-weight:500}
+  .counselor-role{font-size:12px;color:var(--ink-faint);margin-top:2px}
+
+  .approach-list{
+    display:flex;
+    flex-direction:column;
+    gap:0;
+  }
+  .approach-item{
+    display:flex;
+    gap:16px;
+    padding:18px 0;
+    border-top:1px solid var(--line);
+  }
+  .approach-item:last-child{border-bottom:1px solid var(--line)}
+  .approach-step{
+    font-family:'Shippori Mincho', serif;
+    font-size:13px;
+    color:var(--ink-faint);
+    flex-shrink:0;
+    width:20px;
+    padding-top:1px;
+  }
+  .approach-body h3{
+    font-size:14px;
+    font-weight:500;
+    margin-bottom:6px;
+  }
+  .approach-body p{
+    font-size:13px;
+    color:var(--ink-soft);
+    line-height:1.75;
+  }
+
+  /* ===== CTA ===== */
+  .cta{
+    position:relative;z-index:1;
+    padding:0 0 20px;
+  }
+  .cta-frame{
+    background:var(--ink);
+    color:var(--paper);
+    border-radius:4px;
+    padding:36px 28px;
+    text-align:center;
+  }
+  .cta-frame .serif{
+    font-size:18px;
+    line-height:1.7;
+    margin-bottom:8px;
+    font-weight:500;
+  }
+  .cta-frame p.sub{
+    font-size:12.5px;
+    color:rgba(247,244,238,0.6);
+    margin-bottom:26px;
+  }
+  .line-button{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    background:var(--paper);
+    color:var(--ink);
+    font-size:15px;
+    font-weight:500;
+    padding:16px 24px;
+    border-radius:3px;
+    text-decoration:none;
+    transition:opacity 0.15s ease;
+  }
+  .line-button:hover{opacity:0.85}
+  .line-icon{
+    width:20px;height:20px;
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .cta-note{
+    font-size:11px;
+    color:rgba(247,244,238,0.45);
+    margin-top:18px;
+    letter-spacing:0.02em;
+  }
+
+  /* ===== Footer ===== */
+  .footer{
+    position:relative;z-index:1;
+    padding:40px 0 36px;
+    text-align:center;
+  }
+  .footer p{
+    font-size:10.5px;
+    color:var(--ink-faint);
+    letter-spacing:0.05em;
+  }
+
+  @media (max-width: 380px){
+    .hook{font-size:22px}
+    .signature-line p{font-size:15.5px}
+  }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="wrap">
+
+  <!-- Hero (hook) -->
+  <section class="hero">
+    <p class="hero-eyebrow">転職は、人生を好転させるワクワクするもの</p>
+    <h1 class="hook">「何の為」に転職する<span class="mark">？</span></h1>
+
+    <div class="signature-line">
+      <p class="serif">主人公は、あなた。<br>私たちは、背中をそっと支える存在です。</p>
+    </div>
+  </section>
+
+  <!-- Divider -->
+  <div class="divider">
+    <span class="glyph">— — —</span>
+  </div>
+
+  <!-- Counselor (清水さんの面談スタイル) -->
+  <section class="counselor">
+    <div class="counselor-head">
+      <div class="avatar serif">翔</div>
+      <div>
+        <p class="counselor-name">清水翔太</p>
+        <p class="counselor-role">キャリア面談担当</p>
+      </div>
+    </div>
+
+    <div class="approach-list">
+      <div class="approach-item">
+        <span class="approach-step serif">一</span>
+        <div class="approach-body">
+          <h3>自己分析から始める</h3>
+          <p>価値観や本当の強みを、一緒に言葉にしていきます。焦って結論を出すことはしません。</p>
+        </div>
+      </div>
+      <div class="approach-item">
+        <span class="approach-step serif">二</span>
+        <div class="approach-body">
+          <h3>将来像とやりがいを明確にする</h3>
+          <p>何のために働くのか。その輪郭がはっきりすると、選ぶべき道も見えてきます。</p>
+        </div>
+      </div>
+      <div class="approach-item">
+        <span class="approach-step serif">三</span>
+        <div class="approach-body">
+          <h3>デメリットも正直に伝える</h3>
+          <p>良い面だけを伝えることはしません。入社後のギャップをつくらないために、業界・職種の難しさも率直にお話しします。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="cta-frame">
+      <p class="serif">まずは、話してみませんか。</p>
+      <p class="sub">転職を決めていなくても構いません</p>
+
+      <a href="https://lin.ee/6r0IfTv" class="line-button">
+        <span class="line-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20">
+            <path d="M22 10.4C22 6.31 17.523 3 12 3S2 6.31 2 10.4c0 3.67 3.69 6.74 8.68 7.32.34.07.8.23.92.52.1.27.07.68.03.95l-.15.92c-.04.27-.21 1.07.94.58 1.15-.49 6.18-3.64 8.43-6.23C21.16 13.04 22 11.83 22 10.4z" fill="#06C755"/>
+            <path d="M9.5 8.5h-1a.3.3 0 00-.3.3v4.4c0 .17.13.3.3.3h1c.17 0 .3-.13.3-.3V8.8a.3.3 0 00-.3-.3zM15.5 8.5h-1a.3.3 0 00-.3.3v2.6l-2-2.78a.3.3 0 00-.26-.12h-1a.3.3 0 00-.3.3v4.4c0 .17.13.3.3.3h1a.3.3 0 00.3-.3v-2.6l2.02 2.8a.3.3 0 00.25.1h1a.3.3 0 00.3-.3V8.8a.3.3 0 00-.31-.3zM12.5 8.5h-1a.3.3 0 00-.3.3v4.4c0 .17.13.3.3.3h1c.17 0 .3-.13.3-.3V8.8a.3.3 0 00-.3-.3z" fill="#fff"/>
+          </svg>
+        </span>
+        LINEで相談する
+      </a>
+
+      <p class="cta-note">相談は無料・所要30秒で登録できます</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>C'ReAim株式会社</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
